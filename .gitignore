@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.verifica/
+materiali/
+*.log
+.atc-data/
+.env*
+.dev.vars*
