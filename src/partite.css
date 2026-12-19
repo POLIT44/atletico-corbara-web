@@ -4,8 +4,8 @@
 .team-record dt,.record-leaders b{font-size:12px;letter-spacing:.06em;color:var(--sage)}
 .team-record dd{font:400 clamp(36px,5vw,76px)/1.2 Anton,sans-serif;margin:8px 0}
 .record-leaders{display:grid;grid-template-columns:minmax(5em,1fr) minmax(0,max-content);gap:8px;align-items:baseline;border-top:1px solid #ffffff50;padding:12px 0}
-.record-leaders ul{list-style:none;padding:0;margin:0;text-align:right;overflow-x:auto;font-size:clamp(13px,3.5vw,16px);line-height:1.55}
-.record-leaders li{white-space:nowrap}
+.record-leaders ul{list-style:none;padding:0;margin:0;text-align:right;overflow-wrap:anywhere;font-size:clamp(13px,3.5vw,16px);line-height:1.55}
+.record-leaders li span{white-space:nowrap}
 .match-toolbar,.match-pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:42px 0 20px}
 .match-toolbar h2{font-size:clamp(30px,4vw,60px)}
 .match-toolbar button,.match-pagination button{display:inline-flex;align-items:center;gap:10px;border:1px solid currentColor;border-radius:32px;padding:12px 20px;font-weight:650}

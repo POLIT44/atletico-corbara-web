@@ -37,7 +37,7 @@ README.md, vite.config.ts         avvio, configurazione, pubblicazione
 
 ## 4. Stato Attuale (Fatto)
 
-- Home con swipe, borsa nel merch, playlist incorporata in ATC Radio. Squadra con foto ricavate da `rosa.jpg`, Classica 3-3-1 e Alternativa 3-2-2 scorribili, due ritratti per ruoli condivisi, portiere senza volto. Medie con foto a destra su desktop e selettore su mobile.
+- Home con foto fissa del campo e scorrimento verticale verso la storia, borsa nel merch, playlist incorporata in ATC Radio. Squadra con foto ricavate da `rosa.jpg`, Classica 3-3-1 e Alternativa 3-2-2 scorribili, due ritratti per ruoli condivisi, portiere senza volto. Medie con foto a destra su desktop e selettore su mobile.
 - Ultime 5 ordinate per data giocata, storico paginato, forma V/P/S con più recente a destra, indicatori cromatici laterali. Statistiche mobile su due righe (G/V/P/S, poi gol fatti/subiti centrati). Leader all-time gol, assist, MVP. Modifica e cancellazione con conferma; ricerca rosa con Tab per il primo suggerimento.
 - Login Google reale confermato sul PC. Tommaso Politanò abilitato e associato all’ID locale 9 (in archivio `Tommaso Politano'`); verificare gli ID sul database di destinazione. Gli utenti di test Google e la lista admin dell’app sono distinti.
 - Slider compatto a 13 scatti da 4 a 10, passo 0,5, cursore chiaro e riempimento per fascia: rosso <6, arancio da 6, giallo da 6,5, verde da 7, turchese da 8, blu da 9. Ogni voto richiede una scelta esplicita. Ultima modifica completata: dopo l’invio riuscito dei sette voti si torna a `#partite`; in caso di errore il modulo resta aperto.

@@ -124,12 +124,12 @@ export function Partite() {
         <h2>{copy.statistiche}</h2>
         <dl>{metrics.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{archive.stats[key]}</dd></div>)}</dl>
         {[
-          {label:copy.bomber, players:archive.leaders.map(p=>({name:p.name,total:p.goals+' '+copy.gol.toLowerCase()}))},
-          {label:copy.leaderAssist, players:archive.assistLeaders.map(p=>({name:p.name,total:p.value}))},
-          {label:copy.leaderMvp, players:archive.mvpLeaders.map(p=>({name:p.name,total:p.value}))},
+          {label:copy.bomber, players:archive.leaders.map(p=>({name:p.name,total:p.goals+' '+copy.gol}))},
+          {label:copy.leaderAssist, players:archive.assistLeaders.map(p=>({name:p.name,total:p.value+' '+copy.assist}))},
+          {label:copy.leaderMvp, players:archive.mvpLeaders.map(p=>({name:p.name,total:p.value+' '+copy.mvpBreve}))},
         ].map(({label,players})=><div className="record-leaders" key={label}>
           <b>{label}</b>
-          <ul>{players.length ? players.map(({name,total})=><li key={name}>{name} ({total})</li>) : <li>—</li>}</ul>
+          <ul>{players.length ? players.map(({name,total})=><li key={name}>{name} <span>({total})</span></li>) : <li>—</li>}</ul>
         </div>)}
       </section>
       <div className="match-toolbar"><h2>{full?copy.storico:copy.ultime}</h2>

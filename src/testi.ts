@@ -48,6 +48,7 @@ export const testi = {
   },
 
   storia: {
+    scorri: "Scorri per leggere",
     occhiello: "Le origini",
     titolo: "La nostra\nstoria",
     testo: "Siamo l’Atletico Corbara, una squadra di calciotto amatoriale. Portiamo in campo i colori di casa, tra i boschi e le acque del lago di Corbara.",
@@ -96,6 +97,7 @@ export const testi = {
     leaderMvp: "All-Time MVP Leader",
     gol: "Gol",
     assist: "Assist",
+    mvpBreve: "MVP",
     giocatore: "Giocatore",
     precedente: "Precedente",
     successiva: "Successiva",
@@ -207,9 +209,7 @@ export const testi = {
   immagini: {
     logo: "Stemma ATC",
     campo: "Il campo da calcio tra gli alberi visto dall’alto",
-    cerchio: "I biancoverdi raccolti in cerchio sul campo",
-    rosa: "Gli otto giocatori in posa prima della partita",
-    storia: "Il cerchio dell’Atletico Corbara sul campo",
+    storia: "Gli otto giocatori dell’Atletico Corbara in posa sul campo",
     maglia: "Le strisce biancoverdi della divisa e lo stemma sul cuore",
     stemma: "Il cervo nello stemma dell’Atletico",
     formazione: "La formazione biancoverde sul campo",
@@ -225,10 +225,6 @@ export const testi = {
     navigazione: "Principale",
     menu: "Menu",
     chiudi: "Chiudi",
-    galleria: "Galleria Atletico Corbara",
-    tipoGalleria: "carosello",
-    foto: "Foto",
-    di: "di",
     precedente: "Foto precedente",
     successiva: "Foto successiva",
     campo: "Campo con otto posizioni",

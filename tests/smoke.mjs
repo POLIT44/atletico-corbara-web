@@ -18,35 +18,21 @@ try {
     assert.equal(await page.title(),testi.sito.nome)
     assert.equal(await page.locator('meta[name=description]').getAttribute('content'),testi.sito.descrizione)
     assert.equal(await page.locator('.intro p').textContent(),testi.copertina.motto)
-    await page.evaluate(async () => {
+    const hero = page.locator('.hero')
+    const cover = hero.locator('img')
+    assert.equal(await cover.count(),1)
+    assert.equal(await cover.getAttribute('src'),'/campo.jpg')
+    assert.equal(await hero.getByRole('button').count(),0)
+    await cover.evaluate(async img => {
       await document.fonts.ready
-      await Promise.all([...document.querySelectorAll('.slide')].map(img => img.decode()))
+      await img.decode()
     })
-    assert.equal(await page.locator('.active').getAttribute('src'),'/campo.jpg')
     await page.screenshot({path:'.verifica/home-'+width+'.jpg',quality:86})
     const click = label => page.getByRole('button',{name:label,exact:true}).click()
-    const hero = page.locator('.hero')
-    if(width<=640){
-      const session=await page.context().newCDPSession(page)
-      const swipe=async(from,to)=>{
-        const point=x=>[{x,y:height/2}]
-        await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:point(from)})
-        await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:point(to)})
-        await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
-      }
-      await swipe(230,70)
-      await hero.locator('.cerchio.active').waitFor()
-      await swipe(70,230)
-      await hero.locator('.campo.active').waitFor()
-      await session.detach()
-    }
-    await hero.getByRole('button',{name:testi.comandi.successiva}).click()
-    assert.equal(await page.locator('.active').getAttribute('src'),'/cerchio.jpg')
-    await hero.getByRole('button',{name:testi.comandi.precedente}).click()
     await click(testi.accesso.pulsante)
     await page.getByRole('dialog').waitFor()
     await page.keyboard.press('Escape')
-    await page.locator('.discover').click()
+    await hero.getByRole('link',{name:testi.copertina.pulsante}).click()
     await page.waitForURL('**/#storia')
     await page.waitForFunction(()=>window.scrollY > 50)
     const capture = async (target,name) => {

@@ -31,10 +31,7 @@
 .store h2{font-size:clamp(52px,7vw,136px)}
 .product{position:relative;width:min(100%,56svh);justify-self:center;cursor:zoom-in}
 .product .round{position:absolute;bottom:2%;right:2%;background:#0b2b1d90}
-.bag .diptych{aspect-ratio:4/5}
-.bag .diptych img:first-child{transform:translateX(1px)}
-.bag .diptych img:last-child{transform:translateX(-1px)}
-.bag{border:1px solid #faf9ef25}
+.bag{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:49% center;border:1px solid #faf9ef25}
 .availability{
   display:flex;align-items:center;gap:12px;margin-top:2em;padding-top:1.7em;
   border-top:1px solid #faf9ef42;color:var(--sage);

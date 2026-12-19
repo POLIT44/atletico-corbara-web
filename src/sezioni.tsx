@@ -17,13 +17,24 @@ function Diptych({left, right, alt}: {left: string, right: string, alt: string})
 type ChapterProps = {
   id?: string
   variant?: 'roots'
-  text: {occhiello:string, titolo:string, testo:string, luogo?:string}
+  text: {occhiello:string, titolo:string, testo:string, luogo?:string, scorri?:string}
   children: ReactElement
 }
 
 export function StoryChapter({id,variant,text,children}: ChapterProps) {
-  return <section id={id} className="story-track">
-    <div className={'chapter story-stage '+(variant??'')}>
+  const track = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+
+  function readStory() {
+    if (!track.current || !stage.current) return
+    const stickyTop = parseFloat(getComputedStyle(stage.current).top)
+    const start = scrollY + track.current.getBoundingClientRect().top - stickyTop
+    const distance = track.current.offsetHeight - stage.current.offsetHeight
+    window.scrollTo({top:start + distance * .85})
+  }
+
+  return <section ref={track} id={id} className="story-track">
+    <div ref={stage} className={'chapter story-stage '+(variant??'')}>
       <div className="story-title">
         <div className="kicker">{text.occhiello}</div>
         <h2>{text.titolo}</h2>
@@ -31,6 +42,9 @@ export function StoryChapter({id,variant,text,children}: ChapterProps) {
       </div>
       {children}
       <p className="story-copy">{text.testo}</p>
+      {text.scorri && <button className="story-scroll" type="button" onClick={readStory}>
+        {text.scorri}<span className="round"><ArrowDown aria-hidden="true"/></span>
+      </button>}
     </div>
   </section>
 }
@@ -46,9 +60,8 @@ export function Territory() {
       <img loading="lazy" src="/corbara.jpg" width="1080" height="1080" alt={immagini.corbara}/>
     </StoryChapter>
     <figure className="landscape">
-      {place===0
-        ? <img className="tribune-panorama" src="/corbara-tribune.webp" width="2154" height="1077" alt={immagini.tribune}/>
-        : <Diptych left="campo" right="tevere" alt={immagini.tevere}/>}
+      <img className="tribune-panorama" src={place===0 ? '/Piscina_ATC.jpeg' : '/Campo_ATC.jpeg'}
+        width="2816" height="1408" alt={place===0 ? immagini.tribune : immagini.tevere}/>
       <figcaption>
         <span aria-live="polite">{territorio.panorami[place]}</span>
         <button className="round" onClick={()=>change(-1)} aria-label={comandi.precedente}><ArrowLeft/></button>
@@ -59,7 +72,7 @@ export function Territory() {
 }
 
 function Bag() {
-  return <div className="bag"><Diptych left="radio-2-dx" right="borsa-dx" alt={immagini.borsa}/></div>
+  return <img className="bag" src="/bag_ATC.jpeg" alt={immagini.borsa}/>
 }
 
 export function Merch() {

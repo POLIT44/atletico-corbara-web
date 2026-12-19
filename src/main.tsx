@@ -64,7 +64,7 @@ function Header({ page }: { page: Page }) {
   return <>
     <header className={scrolled || open || page !== 'home' ? 'solid' : ''}>
       <a className="badge" href="#home" aria-label={testi.sito.nome + ', ' + pages.home} onClick={() => setOpen(false)}>
-        <img src="/stemma.png" alt={testi.immagini.logo} />
+        <img src="/stemma-atc.png" alt={testi.immagini.logo} />
       </a>
       <nav id="nav" className={open ? 'expanded' : ''} aria-label={testi.comandi.navigazione}>
         {Object.entries(pages).map(([id, name]) =>
@@ -93,59 +93,25 @@ function Header({ page }: { page: Page }) {
   </>
 }
 
-const slides = [
-  ['campo',testi.immagini.campo],
-  ['cerchio',testi.immagini.cerchio],
-  ['rosa',testi.immagini.rosa]
-]
 function Hero() {
-  const [active, setActive] = useState(0)
-  const swipeStart = useRef<{x:number; y:number} | null>(null)
-  function change(step: number) {
-    setActive(index => (index + step + slides.length) % slides.length)
-  }
-  return <section className="hero" aria-label={testi.comandi.galleria} aria-roledescription={testi.comandi.tipoGalleria}
-    onTouchStart={event=>{
-      const touch=event.touches[0]
-      swipeStart.current=event.touches.length===1 && !(event.target as Element).closest('a,button')
-        ? {x:touch.clientX,y:touch.clientY} : null
-    }}
-    onTouchCancel={()=>{swipeStart.current=null}}
-    onTouchEnd={event=>{
-      const start=swipeStart.current
-      swipeStart.current=null
-      if(!start) return
-      const touch=event.changedTouches[0]
-      const dx=touch.clientX-start.x
-      const dy=touch.clientY-start.y
-      if(Math.abs(dx)>=40 && Math.abs(dx)>Math.abs(dy)*1.3) change(dx<0?1:-1)
-    }}>
-    {slides.map(([file, description],i) =>
-      <img key={file} src={'/'+file+'.jpg'} alt={description} aria-hidden={active !== i}
-        fetchPriority={i === 0 ? 'high' : 'low'} className={'slide '+file+(i === active ? ' active' : '')} />)}
-    <div className={'shade '+(active ? 'photo' : '')}/>
-    <div className={active ? 'intro hidden-title' : 'intro'}>
+  return <section className="hero" aria-labelledby="home-title">
+    <img className="hero-image" src="/campo.jpg" alt={testi.immagini.campo} fetchPriority="high" />
+    <div className="shade"/>
+    <div className="intro">
       <div className="kicker">{testi.copertina.occhiello}</div>
-      <h1>{testi.copertina.titolo}</h1>
+      <h1 id="home-title">{testi.copertina.titolo}</h1>
       <p>{testi.copertina.motto}</p>
     </div>
-    <div className="controls">
-      <a className="discover" href="#storia"><span className="round"><ArrowDown/></span> {testi.copertina.pulsante}</a>
-      <div className="counter" aria-live="polite">
-        <span className="sr">{slides[active][1]}. {testi.comandi.foto} </span>0{active+1}
-        <span className="track"><i style={{width: (active+1)*100/slides.length+'%'}}/></span>
-        <span className="sr">{testi.comandi.di}</span><span>0{slides.length}</span>
-      </div>
-      <button className="round" aria-label={testi.comandi.precedente} onClick={() => change(-1)}><ArrowLeft/></button>
-      <button className="round" aria-label={testi.comandi.successiva} onClick={() => change(1)}><ArrowRight/></button>
-    </div>
+    <a className="discover" href="#storia"><span className="round"><ArrowDown/></span> {testi.copertina.pulsante}</a>
   </section>
 }
 
 function Home() {
   return <><Hero/>
     <StoryChapter id="storia" text={testi.storia}>
-      <img loading="lazy" src="/cerchio.jpg" width="1536" height="2048" alt={testi.immagini.storia} />
+      <figure className="story-team-photo">
+        <img loading="lazy" src="/cerchio.jpg" width="1600" height="900" alt={testi.immagini.storia} />
+      </figure>
     </StoryChapter>
     <section className="chapter kit">
       <div>
@@ -161,7 +127,7 @@ function Home() {
         <h2>{testi.stemma.titolo}</h2>
         <p>{testi.stemma.testo}</p>
       </div>
-      <img loading="lazy" src="/stemma.png" width="324" height="430" alt={testi.immagini.stemma}/>
+      <img loading="lazy" src="/stemma-atc.png" width="324" height="430" alt={testi.immagini.stemma}/>
     </section>
     <Territory/>
     <figure className="squad-photo"><img loading="lazy" src="/rosa.jpg" width="1600" height="900" alt={testi.immagini.formazione}/></figure>
@@ -265,7 +231,7 @@ function App() {
   return <>
     <SessionContext.Provider value={session}><Header page={page}/>
     <main>{page === 'musica' ? <Music openPlayer={()=>setPlayerOpen(true)}/> : <Content page={page}/>}</main>
-    <footer><img src="/stemma.png" alt=""/>{testi.sito.nome}
+    <footer><img src="/stemma-atc.png" alt=""/>{testi.sito.nome}
       <button className="round" aria-label={testi.comandi.tornaSu} onClick={() => window.scrollTo(0,0)}><ArrowUp/></button>
     </footer>
     {playerOpen && <RadioPlayer close={()=>setPlayerOpen(false)}/>}

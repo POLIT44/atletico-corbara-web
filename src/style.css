@@ -21,7 +21,7 @@ svg{stroke-width:1.55}
 .sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
 h1,h2{font:400 clamp(66px,8vw,150px)/1.01 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 p{font-size:clamp(17px,1.42vw,24px);line-height:1.7}
-header,nav,.login,.controls,.discover,.counter,.kicker,footer{display:flex;align-items:center}
+header,nav,.login,.discover,.kicker,footer{display:flex;align-items:center}
 header{
   position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);
   padding:0 var(--edge);justify-content:space-between;
@@ -30,7 +30,7 @@ header{
 .solid{background:var(--forest)}
 .badge img{height:calc(var(--bar)*.68);width:auto}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(24px,3.3vw,74px)}
-nav a,.login,.kicker,.discover,.counter,footer,.fill{
+nav a,.login,.kicker,.discover,footer,.fill{
   font-size:clamp(12px,.9vw,16px);text-transform:uppercase;letter-spacing:.115em;font-weight:750
 }
 nav a{position:relative;padding:14px 0}
@@ -40,35 +40,25 @@ nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
 .login{padding:12px 21px;gap:10px;font-size:12px}
 .hamburger{display:none}
 .hero{
-  touch-action:pan-y pinch-zoom;
   isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;
   height:100svh;min-height:580px;padding:var(--bar) var(--edge) 11svh
 }
-.slide,.shade{position:absolute;inset:0;height:100%;z-index:-2}
-.slide{opacity:0;transition:opacity .85s}
-.slide.active{opacity:1}
-.campo{height:118%;object-position:76% 32%}
-.cerchio{object-position:50% 71%}
+.hero-image,.shade{position:absolute;inset:0}
+.hero-image{height:118%;object-position:76% 32%;z-index:-2}
 .shade{
   z-index:-1;
   background:linear-gradient(180deg,#03160fd4,transparent 28%,transparent 65%,#02170fdb),
              linear-gradient(90deg,#021f16aa 0%,#06251945 48%,transparent 76%),#05281822
 }
-.photo{background:linear-gradient(180deg,#03160fd9,transparent 30%,transparent 69%,#02170ff2)}
-.intro{margin-left:2.1vw;transition:opacity .35s}
-.hidden-title{opacity:0;pointer-events:none;user-select:none;animation:none!important}
+.intro{margin-left:2.1vw}
 .kicker{gap:17px;font-size:clamp(11px,.88vw,16px);letter-spacing:.24em;font-weight:700}
 .kicker:before{content:'';width:48px;height:1px;background:currentColor}
 .intro h1{font-size:min(12.1vw,17.4svh);line-height:1;letter-spacing:-.018em;margin:.2em 0 .17em -.022em}
 .intro p{font:italic clamp(22px,2.1vw,40px)/1.35 Georgia,serif}
-.controls{position:absolute;bottom:5.7svh;left:var(--edge);right:var(--edge);gap:12px}
+.hero .discover{position:absolute;bottom:5.7svh;left:var(--edge)}
 .round{width:48px;aspect-ratio:1;display:grid;place-items:center}
 .round svg{width:21px}
 .discover{gap:18px;letter-spacing:.17em;font-size:11px}
-.counter{margin-left:auto;margin-right:20px;gap:15px;letter-spacing:.08em;font-size:13px;font-variant-numeric:tabular-nums}
-.counter span:last-child{opacity:.68}
-.track{width:clamp(62px,7vw,138px);height:2px;background:#ffffff4d}
-.track i{display:block;height:100%;background:var(--white);transition:width .5s}
 @media(hover:hover){
   .login:hover,.round:hover,.discover:hover .round{background:var(--white);color:var(--forest)}
 }
@@ -81,8 +71,11 @@ nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
 .chapter.story-stage{row-gap:0}
 .story-title{align-self:end}
 .story-copy{align-self:start}
+.story-scroll{display:none}
 .roots .story-copy{text-align:center;justify-self:center}
-.story-stage img{grid-area:1/2/3/3}
+.story-stage>img,.story-team-photo{grid-area:1/2/3/3}
+.story-team-photo{width:100%;margin:0}
+.story-team-photo>img{height:auto}
 .squad-photo img{height:auto}
 .kit{background:var(--forest);color:var(--white)}
 .kit>img{grid-area:1/1;width:min(100%,65svh);justify-self:center;object-fit:contain}
@@ -165,8 +158,6 @@ dialog p,.empty p{font-size:16px}
   .intro h1{font-size:min(15.8vw,10svh);margin:.29em 0 .24em}
   .intro p{font-size:clamp(17px,4.2vw,26px);max-width:54vw;text-wrap:balance}
   .shade{background:linear-gradient(#02170fe6,#02170f52 38%,transparent 62%,#02170fe0),linear-gradient(90deg,#021e147a,transparent 82%)}
-  .photo{background:linear-gradient(#02170fea,transparent 32%,transparent 69%,#02170ff0)}
-  .rosa{height:65%;top:17.5%;mask-image:linear-gradient(transparent,#000 20% 84%,transparent)}
 }
 @media(max-width:640px){
   :root{--edge:6vw}
@@ -174,11 +165,9 @@ dialog p,.empty p{font-size:16px}
   .kicker:before{width:28px}
   .discover{font-size:9px;max-width:122px;gap:10px;line-height:1.5}
   .round{width:40px;flex-shrink:0}
-  .controls{gap:8px;bottom:4svh}
-  .counter{gap:6px;font-size:10px;margin-right:4px}
-  .track{width:32px}
+  .hero .discover{bottom:4svh}
   .chapter{grid-template-columns:1fr;gap:32px;padding:64px var(--edge)}
-  .story-stage img{grid-area:3/1;margin-top:32px}
+  .story-stage>img,.story-team-photo{grid-area:3/1;margin-top:32px}
   .chapter h2,.inner h1{font-size:16vw}
   .chapter:is(.kit,.symbol){padding-block:5svh;gap:3svh;text-align:center}
   :is(.kit,.symbol) .kicker{justify-content:center}
@@ -192,7 +181,7 @@ dialog p,.empty p{font-size:16px}
 @media(max-height:600px) and (orientation:landscape){
   :root{--bar:62px}
   .hero{min-height:390px}
-  .controls{bottom:4svh}
+  .hero .discover{bottom:4svh}
   .intro h1{font-size:max(52px,15svh)}
   .intro p{font-size:18px}
   .round{width:38px}
@@ -215,16 +204,23 @@ dialog p,.empty p{font-size:16px}
       view-timeline-inset:var(--bar) 0
     }
     #storia{height:250svh}
+    #corbara .story-track{height:275svh}
     .chapter.story-stage{
       position:sticky;top:var(--bar);height:calc(100dvh - var(--bar));
       overflow:hidden;display:grid;grid-template-columns:100%;grid-template-rows:100%;
       padding:0;gap:0;isolation:isolate;text-align:center
     }
     .story-stage>*{grid-area:1/1;align-self:center;justify-self:center}
-    .chapter.story-stage>img{
+    .chapter.story-stage>img,.chapter.story-stage>.story-team-photo{
       grid-area:1/1;width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto;
       object-position:50% 64%;transform-origin:50% 60%;
       animation:open-photo linear both
+    }
+    .story-team-photo{position:relative}
+    .story-team-photo>img{height:100%;object-position:50% 64%}
+    .story-team-photo::after{
+      content:'';position:absolute;inset:0;background:var(--forest);pointer-events:none;
+      animation:reveal-team linear both
     }
     .story-title{animation:lift-title linear both}
     .story-title .kicker{justify-content:center}
@@ -239,10 +235,24 @@ dialog p,.empty p{font-size:16px}
       content:'';position:absolute;inset:0;background:#031b12a8;
       pointer-events:none;animation:shade-photo linear both
     }
+    #storia .story-stage::after{content:none}
+    #storia .story-copy{
+      padding:.75em 1em;border-radius:12px;background:var(--forest)
+    }
+    .story-scroll{
+      position:absolute;grid-area:auto;bottom:clamp(12px,4svh,36px);left:50%;translate:-50% 0;z-index:2;
+      display:grid;justify-items:center;gap:8px;font-size:13px;font-weight:750;
+      white-space:nowrap;animation:story-scroll linear both
+    }
+    .story-scroll .round{border-color:currentColor}
     .story-copy{z-index:1}
-    .chapter.story-stage>:is(img,p,.story-title),.story-stage:after{
+    .chapter.story-stage>:is(img,p,.story-title,.story-team-photo,.story-scroll),.story-stage:after,.story-team-photo::after{
       animation-timeline:--story;
       animation-range:contain 0% contain 100%
+    }
+    @keyframes story-scroll{
+      0%{opacity:1;visibility:visible}
+      25%,100%{opacity:0;visibility:hidden}
     }
     @keyframes lift-title{
       0%{transform:translateY(-13svh)}
@@ -251,6 +261,31 @@ dialog p,.empty p{font-size:16px}
     @keyframes open-photo{
       0%{clip-path:inset(49% max(14%,calc(50% - 17svh)) 30% round 14px);translate:0 9%;scale:1;object-position:50% 55%}
       52%,100%{clip-path:inset(0 round 0);translate:0;scale:1.18;object-position:50% 64%}
+    }
+    @keyframes reveal-team{
+      0%{opacity:1}
+      52%,100%{opacity:0}
+    }
+    @media (max-width:720px), (max-aspect-ratio:4/5){
+      #storia .story-stage{grid-template-rows:minmax(0,.68fr) auto minmax(0,1fr)}
+      #storia .story-title{grid-area:1/1;animation-name:lift-story-title}
+      #storia .story-team-photo{
+        grid-area:2/1;width:min(100%,85svh);height:auto;animation-name:open-team-mobile
+      }
+      .story-team-photo>img{height:auto}
+      #storia .story-copy{
+        grid-area:3/1;align-self:start;width:min(90%,40ch);
+        margin:clamp(20px,5svh,44px) 0 0;padding:0;background:transparent;
+        color:var(--forest);font-size:clamp(16px,4.6vw,23px)
+      }
+      @keyframes lift-story-title{
+        0%{transform:translateY(0)}
+        38%,100%{transform:translateY(-45svh)}
+      }
+      @keyframes open-team-mobile{
+        0%{clip-path:inset(12% 14% round 14px);translate:0 12%}
+        52%,100%{clip-path:inset(0);translate:0}
+      }
     }
     @keyframes shade-photo{
       0%,50%{opacity:0}
@@ -271,12 +306,13 @@ dialog p,.empty p{font-size:16px}
       animation-name:side-photo;transform-origin:center;object-position:center
     }
     .roots>img{object-fit:contain;background:#d8d1bf}
-    .story-stage.roots:after{background:#0b2b1de8}
+    .story-stage.roots:after{background:#0b2b1de8;animation-name:shade-roots}
     .story-stage.roots .story-title{
       animation-name:side-title;text-align:var(--align)
     }
     .story-stage.roots .story-copy{
-      width:min(86%,40ch);font-size:clamp(16px,min(3.9vw,3.8svh),36px);line-height:1.35
+      width:min(86%,40ch);font-size:clamp(16px,min(3.9vw,3.8svh),36px);line-height:1.35;
+      animation-name:roots-copy
     }
     .story-stage.roots .place{margin:.75em 0 0;font-size:clamp(16px,2vw,30px)}
     .story-stage.roots .kicker{justify-content:var(--edge-side)}
@@ -285,6 +321,14 @@ dialog p,.empty p{font-size:16px}
     @keyframes side-photo{
       0%{translate:var(--from-x) var(--from-y,0%);scale:.38;clip-path:inset(0 round 32px)}
       52%,100%{translate:0;scale:1;clip-path:inset(0 round 0)}
+    }
+    @keyframes shade-roots{
+      0%,72%{opacity:0}
+      88%,100%{opacity:1}
+    }
+    @keyframes roots-copy{
+      0%,74%{transform:translateY(80svh)}
+      96%,100%{transform:translateY(0)}
     }
     @keyframes side-title{
       0%{translate:var(--title-x) var(--title-y,0)}
