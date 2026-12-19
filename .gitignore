@@ -6,3 +6,4 @@ materiali/
 .atc-data/
 .env*
 .dev.vars*
+.neon
