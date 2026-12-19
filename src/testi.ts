@@ -51,7 +51,7 @@ export const testi = {
     scorri: "Scorri per leggere",
     occhiello: "Le origini",
     titolo: "La nostra\nstoria",
-    testo: "Siamo l’Atletico Corbara, una squadra di calciotto amatoriale. Portiamo in campo i colori di casa, tra i boschi e le acque del lago di Corbara.",
+    testo: "Squadra amatoriale di calciotto · Corbara, Orvieto (TR). Portiamo in campo i colori di casa, tra i boschi e le acque del lago di Corbara.",
   },
 
   maglia: {
