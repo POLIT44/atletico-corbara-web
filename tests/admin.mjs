@@ -11,6 +11,7 @@ try{
  const {id}=await administer(db,input)
  await administer(db,{...input,id,opponent:'Test modificata'})
  const roster=await administer(db,{action:'details',id})
+ assert.deepEqual((await administer(db,{action:'votingStatus',id})).map(p=>p.name),players.map(p=>p.name))
  const query=async(s,p)=>(await db.query(s,p)).rows
  const read=async(search='')=>(await readArchive('http://localhost'+search,query)).json()
  await administer(db,{action:'mvp',id,playerId:roster[0].id})
@@ -43,11 +44,13 @@ try{
  const ballot=score=>({action:'vote',id:second.id,voter:roster[0].id,marks:roster.slice(1).map(p=>({id:p.id,score}))})
  const results=await Promise.allSettled([administer(db,ballot(5)),administer(db,ballot(5))])
  assert.equal(results.filter(result=>result.status==='fulfilled').length,1)
+ assert.deepEqual((await administer(db,{action:'votingStatus',id:second.id})).map(p=>p.name),players.slice(1).map(p=>p.name))
  assert.equal(results.find(result=>result.status==='rejected').reason.message,'already_voted')
  await assert.rejects(administer(db,ballot(10)),/already_voted/)
  assert.equal((await read('?view=ratings')).players.find(p=>p.id===roster[2].id).mean,9)
  await administer(db,{action:'close',id:second.id})
  await assert.rejects(administer(db,ballot(10)),/closed/)
+ assert.equal((await administer(db,{action:'votingStatus',id:second.id})).length,7)
  const totals=(await read('?view=ratings')).players
  assert.deepEqual(totals.find(p=>p.id===roster[2].id),{id:roster[2].id,name:players[2].name,mean:7,matches:2})
  assert.equal(totals.find(p=>p.id===roster[0].id).matches,1)
@@ -55,6 +58,7 @@ try{
  assert.equal((await state(second.id)).reopenable,true)
  await administer(db,{action:'reopen',id:second.id})
  assert.equal((await state(second.id)).closed,false)
+ assert.equal((await administer(db,{action:'votingStatus',id:second.id})).length,7)
  assert.equal((await read('?view=ratings')).players.find(p=>p.id===roster[2].id).mean,9)
  await assert.rejects(administer(db,ballot(10)),/already_voted/)
  for(const voter of roster.slice(1)){

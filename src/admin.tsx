@@ -112,6 +112,7 @@ export function Admin({selected,ratingsOnly}:{selected:number;ratingsOnly:boolea
   const {user}=useSession()
   const [list,setList]=useState<List>({matches:[],names:[]})
   const [id,setId]=useState(0),[players,setPlayers]=useState<Player[]>([])
+  const [missingVoters,setMissingVoters]=useState<string[]>([])
   const voter=players.find(p=>p.id===user?.playerId)?.id
   const [busy,setBusy]=useState(true),[message,setMessage]=useState(''),[revision,refresh]=useState(0)
   const game=list.matches.find(g=>g.id===id)
@@ -126,10 +127,14 @@ export function Admin({selected,ratingsOnly}:{selected:number;ratingsOnly:boolea
         const pending=await request<{id:number}[]>('pending')
         if(refreshMatch && !ratingsOnly){
           const updated=(await request<List>('list')).matches.find(m=>m.id===selected)
-          const details=updated?.closed?await request<Player[]>('details',{id:selected}):null
+          const [details,missing]=await Promise.all([
+            updated?.closed?request<Player[]>('details',{id:selected}):Promise.resolve(null),
+            updated && (!updated.closed || updated.reopenable)?request<{name:string}[]>('votingStatus',{id:selected}):Promise.resolve([]),
+          ])
           if(!active || current!==version)return
           if(updated)setList(previous=>({...previous,matches:previous.matches.map(m=>m.id===selected?updated:m)}))
           if(details)setPlayers(details)
+          setMissingVoters(missing.map(player=>player.name))
         }
         if(!active || current!==version)return
         const allowed=pending.some(match=>match.id===selected)
@@ -163,8 +168,11 @@ export function Admin({selected,ratingsOnly}:{selected:number;ratingsOnly:boolea
     const l=await request<List>('list')
     if(selected && !l.matches.some(match=>match.id===selected))throw Error(t.garaAssente)
     const matchId=selected
-    const p=matchId?await request<Player[]>('details',{id:matchId}):[]
     const selectedGame=l.matches.find(match=>match.id===matchId)
+    const [p,missing]=await Promise.all([
+      matchId?request<Player[]>('details',{id:matchId}):Promise.resolve([]),
+      selectedGame && (!selectedGame.closed || selectedGame.reopenable)?request<{name:string}[]>('votingStatus',{id:matchId}):Promise.resolve([]),
+    ])
     const previous=selectedGame?.goalEvents ?? p.flatMap(player=>Array.from({length:player.goals},(_,index)=>({
       scorer:player.id,
       assist:selectedGame?.goalAssists?.find(link=>link.scorer===player.id&&link.goal===index+1)?.assist??null,
@@ -175,7 +183,7 @@ export function Admin({selected,ratingsOnly}:{selected:number;ratingsOnly:boolea
     setScore(selectedGame?.scored?String(selectedGame.scored):'')
     setGoalRows(rows)
     setInitialRows(rows)
-    setList(l);setPlayers(p);setId(matchId);refresh(n=>n+1)
+    setList(l);setPlayers(p);setMissingVoters(missing.map(player=>player.name));setId(matchId);refresh(n=>n+1)
   }
   async function run(work:()=>Promise<void>,success=''){
     setBusy(true);setMessage('')
@@ -256,9 +264,11 @@ export function Admin({selected,ratingsOnly}:{selected:number;ratingsOnly:boolea
       <button className="fill">{t.salvaMvp}</button>
     </form>}</>}
     {game && <section><h2>{t.pagelle}</h2>{game.closed?
-      <table><thead><tr>{[labels.giocatore,labels.voto].map(v=><th key={v}>{v}</th>)}</tr></thead><tbody>
+      <><table><thead><tr>{[labels.giocatore,labels.voto].map(v=><th key={v}>{v}</th>)}</tr></thead><tbody>
       {players.map(p=><tr key={p.id}><td><NomeConFoto nome={p.name}/></td><td><Voto valore={p.mean}/></td></tr>)}</tbody></table>
+      {!ratingsOnly && game.reopenable && <p>{t.daVotare}: {missingVoters.length} · {missingVoters.join(', ') || '—'}</p>}</>
       : <>{voter && canVote && <p>{t.prova}</p>}
+        {!ratingsOnly && <p>{t.daVotare}: {missingVoters.length} · {missingVoters.join(', ') || '—'}</p>}
         {!!voter && canVote===false && !ratingsOnly && <p>{labels.inCorso}</p>}
         {!!voter && canVote && <form key={voter} autoComplete="off" onKeyDown={moveBetweenFields} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget)
           void run(async()=>{

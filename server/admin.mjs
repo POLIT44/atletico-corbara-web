@@ -7,6 +7,10 @@ export async function administer(db, input) {
       names:(await rows('SELECT name FROM atc_players ORDER BY name')).map(p=>p.name)
     }
     if(action==='details') return rows('SELECT p.id,p.name,a.goals,a.assists,a.is_mvp AS mvp,a.rating_average::float AS mean FROM atc_appearances a JOIN atc_players p ON p.id=a.player_id WHERE match_id=$1 ORDER BY slot',[id])
+    if(action==='votingStatus') return rows(`SELECT p.name FROM atc_appearances a JOIN atc_players p ON p.id=a.player_id
+      JOIN atc_matches m ON m.id=a.match_id WHERE a.match_id=$1 AND (NOT m.ratings_closed OR m.ratings_reopenable)
+      AND NOT EXISTS (SELECT 1 FROM atc_votes v WHERE v.match_id=a.match_id AND v.voter=a.player_id)
+      ORDER BY a.slot`,[id])
     if(action==='goalAssists'){
       const {links}=input
       if(!(await rows('SELECT id FROM atc_matches WHERE id=$1 FOR UPDATE',[id])).length || !Array.isArray(links)) throw Error('match')
