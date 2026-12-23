@@ -64,7 +64,7 @@ function Header({ page }: { page: Page }) {
   return <>
     <header className={scrolled || open || page !== 'home' ? 'solid' : ''}>
       <a className="badge" href="#home" aria-label={testi.sito.nome + ', ' + pages.home} onClick={() => setOpen(false)}>
-        <img src="/stemma-atc.png" alt={testi.immagini.logo} />
+        <img src="/stemma-atc-1089.png" alt={testi.immagini.logo} />
       </a>
       <nav id="nav" className={open ? 'expanded' : ''} aria-label={testi.comandi.navigazione}>
         {Object.entries(pages).map(([id, name]) =>
@@ -127,7 +127,7 @@ function Home() {
         <h2>{testi.stemma.titolo}</h2>
         <p>{testi.stemma.testo}</p>
       </div>
-      <img loading="lazy" src="/stemma-atc.png" width="324" height="430" alt={testi.immagini.stemma}/>
+      <img loading="lazy" src="/stemma-atc-1089.png" width="1089" height="1445" alt={testi.immagini.stemma}/>
     </section>
     <Territory/>
     <figure className="squad-photo"><img loading="lazy" src="/rosa.jpg" width="1600" height="900" alt={testi.immagini.formazione}/></figure>
@@ -231,7 +231,7 @@ function App() {
   return <>
     <SessionContext.Provider value={session}><Header page={page}/>
     <main>{page === 'musica' ? <Music openPlayer={()=>setPlayerOpen(true)}/> : <Content page={page}/>}</main>
-    <footer><img src="/stemma-atc.png" alt=""/>{testi.sito.nome}
+    <footer><img src="/stemma-atc-1089.png" alt=""/>{testi.sito.nome}
       <button className="round" aria-label={testi.comandi.tornaSu} onClick={() => window.scrollTo(0,0)}><ArrowUp/></button>
     </footer>
     {playerOpen && <RadioPlayer close={()=>setPlayerOpen(false)}/>}
